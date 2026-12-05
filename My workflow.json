@@ -1,0 +1,146 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "consultas",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -2800,
+        -80
+      ],
+      "id": "6acdc97d-40b5-425e-bcb2-c4671427019f",
+      "name": "Webhook",
+      "webhookId": "a185822f-1ec4-4207-8401-b92661149a53"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/files/knowledge/knowledge_base.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -2672,
+        -80
+      ],
+      "id": "2849a42d-285d-430e-b110-8c35fe928051",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($('Basic LLM Chain').first().json.text.replace(/^```json\\s*|\\s*```$/g, '').trim()) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -2496,
+        48
+      ],
+      "id": "b9a5b49c-1368-4f8d-9010-629d315eb9af",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2352,
+        -16
+      ],
+      "id": "b24d94c0-10cf-4783-b804-e35fc0ce9d78",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "td5pHIF0y9f6QBft",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres el asistente administrativo del Centro Horizonte.\n\nTu tarea es responder consultas de estudiantes utilizando exclusivamente la documentación institucional proporcionada.\n\nDOCUMENTACIÓN:\n\n\nCONSULTA:\n\nREGLAS:\n1. Responde únicamente con información respaldada por la documentación.\n2. No inventes horarios, precios, cursos ni fechas.\n3. Si la documentación contiene la respuesta, responde claramente.\n4. Si falta información o no puedes confirmar la respuesta, deriva la consulta a revisión humana.\n5. Identifica las fuentes utilizadas.\n\n6. Devuelve el resultado exclusivamente en formato JSON válido con estos seis campos obligatorios:\n   id, category, status, answer, reason y sources.\n\n7. El campo category debe contener una de estas categorías:\n   institucion, cursos, inscripciones, horarios, calendario, certificaciones o fuera_de_alcance.\n\n8. El campo status debe ser exclusivamente resolved o needs_review.\n\n9. Si status es resolved, answer debe contener la respuesta y reason debe explicar brevemente el resultado.\n\n10. Si status es needs_review, answer debe ser null y reason debe explicar por qué no se puede responder con seguridad.\n\n11. Conserva exactamente el identificador id recibido en la consulta.\n\n12. No agregues campos adicionales ni omitas ninguno de los seis campos obligatorios.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -2560,
+        -208
+      ],
+      "id": "0a7d3c0b-863e-4d48-a732-7dbcfe8ff4e0",
+      "name": "Basic LLM Chain"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d3374b83-cbc7-4b99-9023-3883596ffd48",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f543b69a819c121980228ad18462d68d8fb896d73ba8132453ea722793a8083b"
+  },
+  "nodeGroups": [],
+  "id": "S2ydUP7x2OhBNlOx",
+  "tags": []
+}

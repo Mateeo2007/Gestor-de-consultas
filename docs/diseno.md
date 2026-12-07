@@ -1,0 +1,60 @@
+# Diseño de la solución
+
+## Problema y alcance
+
+El proyecto consiste en desarrollar un sistema que permita gestionar las consultas de los estudiantes del Centro Horizonte, una institución educativa ficticia.
+
+El sistema clasifica las consultas y genera respuestas utilizando exclusivamente la documentación institucional. Cuando la información es insuficiente, la consulta es ambigua o requiere intervención humana, debe derivarse a revisión.
+
+El prototipo funciona de manera local y no realiza gestiones administrativas ni utiliza información externa a la documentación proporcionada.
+
+## Recorrido de una consulta
+
+El sistema integra tres componentes principales:
+
+- **Python:** lee las consultas almacenadas en la carpeta `inbox`, las envía al webhook de n8n, valida las respuestas y guarda los resultados.
+- **n8n:** recibe las consultas, lee la base de conocimiento institucional, extrae su contenido y lo incorpora al prompt enviado a Gemini.
+- **Gemini:** interpreta y clasifica las consultas, genera respuestas fundamentadas o indica la necesidad de revisión humana.
+
+El recorrido de una consulta es el siguiente:
+
+1. Python lee el archivo de texto e identifica la consulta.
+2. Envía el identificador y la pregunta al webhook de n8n.
+3. n8n lee y extrae el contenido de la documentación institucional.
+4. Gemini recibe la documentación, la consulta y las instrucciones del prompt.
+5. n8n devuelve el resultado en formato JSON.
+6. Python valida la respuesta y guarda el resultado en `data/state.json`.
+
+## Decisiones
+
+### Estados de las consultas
+
+Se utilizan tres estados:
+
+- `resolved`: consulta respondida con información respaldada por la documentación.
+- `needs_review`: consulta que requiere revisión humana.
+- `error`: consulta que no pudo procesarse debido a un fallo técnico o a un problema con el archivo de entrada.
+
+### Clasificación y fundamentación
+
+Se utilizan las categorías y los identificadores de fuentes establecidos en la especificación técnica.
+
+El prompt indica que Gemini debe utilizar exclusivamente la documentación institucional, evitar inventar información y devolver una respuesta con los seis campos obligatorios del contrato JSON.
+
+La documentación se incorpora dinámicamente al prompt, evitando tener que modificarlo cada vez que se actualiza la base de conocimiento.
+
+### Comunicación entre componentes
+
+Se utiliza un webhook mediante el método POST para comunicar Python con n8n. El intercambio de información se realiza en formato JSON, lo que permite mantener una estructura definida y validar las respuestas recibidas.
+
+### Persistencia
+
+Los resultados se almacenan en un archivo JSON, utilizando el identificador de cada consulta como clave.
+
+Las consultas finalizadas no se procesan nuevamente, mientras que aquellas con estado `error` pueden volver a intentarse en una ejecución posterior.
+
+### Manejo de errores
+
+El procesador contempla errores de conexión, respuestas inválidas, consultas vacías y archivos de estado corruptos.
+
+Se utiliza un archivo temporal para guardar los resultados y reducir el riesgo de pérdida de información durante la escritura.

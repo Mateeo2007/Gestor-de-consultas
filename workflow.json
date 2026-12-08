@@ -11,10 +11,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        224,
-        352
+        0,
+        144
       ],
-      "id": "2c58a671-1b63-4378-b7d7-90cb92fb4e71",
+      "id": "f02cdf88-984c-476b-b7ec-1884ce77c214",
       "name": "Webhook",
       "webhookId": "a185822f-1ec4-4207-8401-b92661149a53"
     },
@@ -26,10 +26,10 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        384,
-        352
+        160,
+        144
       ],
-      "id": "d90448f1-e2a8-4859-9379-9d88b61c5690",
+      "id": "98d867f2-3f31-48e7-aea9-cd23f7fe7f53",
       "name": "Read/Write Files from Disk"
     },
     {
@@ -41,10 +41,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        688,
-        480
+        464,
+        272
       ],
-      "id": "3f3d101f-d907-49f1-90a4-d632b50d0786",
+      "id": "037c7370-9201-4640-8bd5-5b0173960f3a",
       "name": "Respond to Webhook"
     },
     {
@@ -55,14 +55,14 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        832,
-        416
+        608,
+        208
       ],
-      "id": "d2182d93-1004-4099-be8b-6d36e2c6c9ac",
+      "id": "3595caaa-a70e-436b-960a-dba30be127dc",
       "name": "Google Gemini Chat Model2",
       "credentials": {
         "googlePalmApi": {
-          "id": "pAGg8svKoJd9qjFS",
+          "id": "8AIHsdKsxiu7qE9x",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -70,16 +70,16 @@
     {
       "parameters": {
         "promptType": "=define",
-        "text": "=Eres el asistente administrativo del Centro Horizonte.\n\nTu tarea es responder consultas de estudiantes utilizando exclusivamente la documentación institucional proporcionada.\n\nDOCUMENTACIÓN:\n{{ $json.data }}\n\nCONSULTA:\nid: {{ $('Webhook').item.json.body.id }}\nquestion: {{ $('Webhook').item.json.body.question }}\n\nREGLAS:\n1. Responde únicamente con información respaldada por la documentación.\n2. No inventes horarios, precios, cursos ni fechas.\n3. Si la documentación contiene la respuesta, responde claramente.\n4. Si falta información o no puedes confirmar la respuesta, deriva la consulta a revisión humana.\n5. Identifica las fuentes utilizadas (solo valores permitidos: institucion, cursos, inscripciones, calendario, certificaciones; sin duplicados).\n6. Devuelve el resultado exclusivamente en formato JSON válido sin bloques markdown (sin ```json), con estos seis campos obligatorios:\n   id, category, status, answer, reason y sources.\n7. El campo category debe contener una de estas categorías:\n   institucion, cursos, inscripciones, horarios, calendario, certificaciones o fuera_de_alcance.\n8. El campo status debe ser exclusivamente resolved o needs_review.\n9. Si status es resolved, answer debe contener la respuesta, reason debe ser null y sources debe incluir al menos una fuente.\n10. Si status es needs_review, answer debe ser null y reason debe explicar por qué no se puede responder con seguridad.\n11. Conserva exactamente el identificador id recibido en la consulta ({{ $('Webhook').item.json.body.id }}).\n12. No agregues campos adicionales ni omitas ninguno de los seis campos obligatorios.",
+        "text": "=Eres el asistente administrativo del Centro Horizonte.\n\nTu tarea es responder consultas de estudiantes utilizando exclusivamente la documentación institucional proporcionada.\n\nDOCUMENTACIÓN:\n{{ $json.data }}\n\nCONSULTA:\nid: {{ $('Webhook').item.json.body.id }}\nquestion: {{ $('Webhook').item.json.body.question }}\n\nREGLAS:\n1. Responde únicamente con información respaldada por la documentación.\n2. No inventes horarios, precios, cursos ni fechas.\n3. Marca la consulta como resolved únicamente cuando la documentación permita responder de manera explícita, completa y sin ambiguedades a todas las preguntas planteadas.\n4. Si falta información para responder total o parcialmente a la consulta, debes marcarla como needs_review. Informar que la documentación no contiene información sobre la consulta no contituye una respuesta válida para marcar la consulta como resolved.\n5. Identifica las fuentes utilizadas (solo valores permitidos: institucion, cursos, inscripciones, calendario, certificaciones; sin duplicados).\n6. Devuelve el resultado exclusivamente en formato JSON válido sin bloques markdown (sin ```json), con estos seis campos obligatorios:\n   id, category, status, answer, reason y sources.\n7. El campo category debe contener una de estas categorías:\n   institucion, cursos, inscripciones, horarios, calendario, certificaciones o fuera_de_alcance.\n8. El campo status debe ser exclusivamente resolved o needs_review.\n9. Si status es resolved, answer debe contener la respuesta, reason debe ser null y sources debe incluir al menos una fuente.\n10. Si status es needs_review, answer debe ser null y reason debe explicar por qué no se puede responder con seguridad.\n11. Conserva exactamente el identificador id recibido en la consulta ({{ $('Webhook').item.json.body.id }}).\n12. No agregues campos adicionales ni omitas ninguno de los seis campos obligatorios.\n13. Si la consulta contiene varias preguntas, evalúa cada una por separado antes de determinar el estado. Si al menos requiere revisión humana, toda la consulta debe marcarse como needs_review, answer debe ser null y reason debe explicar que información falta. No proporciones respuestas parciales.\n14. Distingue entre una negación explícita y la ausencia de información. Las expresiones “no hay información publicada”, “no hay fechas anunciadas”, “no hay horarios confirmados” y similares indican falta de información, no una respuesta negativa. En estos casos, debes marcar la consulta como needs_review, establecer answer como null y explicar la falta de información en reason. Solo utiliza resolved para una respuesta negativa cuando la documentación confirme explícitamente lo consultado.\n15. Si la consulta es ambigua, está fuera del alcance institucional o requiere intervención humana, debes marcarla como needs_review. Cuando la documentación indique que una solicitud se gestiona manualmente, requiere autorización o debe ser atendida por personal de la institución, no debes marcarla como resolved. Informar que una gestión se realiza manualmente no constituye una resolución de la consulta. En estos casos, answer debe ser null y reason debe explicar el motivo de la derivación.\n16. Selecciona la categoría según el tema principal de la consulta, independientemente de su estado. Si la consulta abarca diferentes temas, selecciona la categoría que mejor represente su propósito principal. Utiliza fuera_de_alcance únicamente cuando el tema consultado sea ajeno al ámbito institucional. Una consulta que requiere intervención humana no necesariamente está fuera del alcance institucional.\n17. Si una consulta tiene varias preguntas y al menos una parte relevante no puede confirmarse con la documentación, deriva toda la consulta a revisión humana: devuelve status: \"needs_review\", answer: null explica en reason qué dato no se pudo confirmar. La falta de información no significa que la respuesta sea negativa.",
         "batching": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        720,
-        208
+        496,
+        0
       ],
-      "id": "ead0fe8f-92b0-447c-a02a-d27b7d33dc0b",
+      "id": "4625743f-fc86-4128-a86f-4c6f20a0755f",
       "name": "Basic LLM Chain"
     },
     {
@@ -90,10 +90,10 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        496,
-        208
+        272,
+        0
       ],
-      "id": "2e2bb05c-028c-4e77-aef8-c43a8c1661fe",
+      "id": "df4ed160-7413-4c86-bc0d-64bc1e8cf91e",
       "name": "Extract from File"
     }
   ],
@@ -158,14 +158,17 @@
   "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "6d3746e1-6db8-4a48-928e-63914e682026",
+  "versionId": "96d74c1a-4366-4f72-8773-790d79b656d6",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "6a0eeb25e1bd18a4281f9ee30600049514e76106b1bf7298e0ab73fcc6344ffe"
+    "instanceId": "cc556f4fa01b0f7f99c05060f609418fb70c6fb07a939aec844bf5f7331a0b48"
   },
   "nodeGroups": [],
-  "id": "DdR5ivk8YOCWPzkT",
+  "id": "Ao3me7XwAH2zzheg",
   "tags": []
 }

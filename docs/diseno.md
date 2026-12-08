@@ -43,6 +43,15 @@ El prompt indica que Gemini debe utilizar exclusivamente la documentación insti
 
 La documentación se incorpora dinámicamente al prompt, evitando tener que modificarlo cada vez que se actualiza la base de conocimiento.
 
+Para adecuar el prompt a la política de respuesta, se actualizaron las reglas 3 y 4 y se incorporaron las reglas 13 a 17, considerando los siguientes criterios:
+
+- Las consultas con varias preguntas solo se resuelven cuando todas pueden responderse con la documentación institucional.
+- La ausencia de información no debe interpretarse como una respuesta negativa.
+- Las consultas ambiguas, fuera del alcance institucional o que requieren intervención humana se derivan a revisión.
+- La categoría se determina según el tema principal de la consulta, independientemente de su estado.
+
+Estas reglas se ajustaron a partir de los resultados obtenidos durante las pruebas. Posteriormente, se verificó su funcionamiento mediante siete casos de prueba y la repetición de las consultas evaluadas anteriormente.
+
 ### Comunicación entre componentes
 
 Se utiliza un webhook mediante el método POST para comunicar Python con n8n. El intercambio de información se realiza en formato JSON, lo que permite mantener una estructura definida y validar las respuestas recibidas.
@@ -58,3 +67,4 @@ Las consultas finalizadas no se procesan nuevamente, mientras que aquellas con e
 El procesador contempla errores de conexión, respuestas inválidas, consultas vacías y archivos de estado corruptos.
 
 Se utiliza un archivo temporal para guardar los resultados y reducir el riesgo de pérdida de información durante la escritura.
+

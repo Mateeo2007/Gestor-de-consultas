@@ -52,8 +52,93 @@ Evaluación con Gemini y respuesta: Basic LLM Chain arma el prompt combinando la
 Validación del contrato y persistencia: processor.py recibe la respuesta desde call_n8n, comprueba que cumpla el contrato JSON (campos obligatorios, tipos, valores permitidos, coincidencia de id y coherencia entre status, answer, reason y sources), actualiza el diccionario de estados y guarda state.json. Si hay fallo de conexión o respuesta inválida, registra error con un motivo comprensible y conserva los resultados anteriores.
 
 
-- Cómo configurar e importar el workflow, seleccionar la credencial y ejecutar el procesador desde una copia limpia. Pueden enlazar la guía común para la instalación. 
-- Cómo reproducir las pruebas y dónde consultar sus evidencias.
+## Configuración y ejecución del sistema
+
+Para ejecutar el sistema desde una copia limpia del repositorio, es necesario disponer de Python 3.11 o superior, Docker y Docker Compose. Las instrucciones de instalación se encuentran en la [guía de inicio](guia_de_inicio.md).
+
+### 1. Descargar el repositorio
+
+```bash
+git clone https://github.com/Mateeo2007/Gestor-de-consultas.git
+cd Gestor-de-consultas
+```
+
+### 2. Iniciar n8n
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+Comprobar que el contenedor se encuentre en estado `healthy` y acceder a n8n desde el navegador:
+
+http://localhost:5678
+
+### 3. Configurar el workflow
+
+- Importar el archivo `workflow.json` en n8n.
+- Configurar la credencial de Google Gemini mediante una clave API obtenida en Google AI Studio.
+- Seleccionar el modelo Gemini 3.5 Flash Lite.
+- Publicar el workflow para habilitar el webhook de producción.
+
+Verificar que la documentación institucional esté disponible dentro del contenedor:
+
+```bash
+docker compose exec n8n ls -l /files/knowledge/
+```
+
+### 4. Configurar el procesador
+
+Si no existe el archivo `config.json`, crearlo utilizando como referencia:
+
+```bash
+cp config.example.json config.json
+```
+
+Comprobar que contenga la siguiente configuración:
+
+```json
+{
+  "webhook_url": "http://127.0.0.1:5678/webhook/consultas",
+  "inbox_dir": "inbox",
+  "state_file": "data/state.json"
+}
+```
+
+### 5. Ejecutar el sistema
+
+Desde la carpeta principal del proyecto, ejecutar:
+
+```bash
+python3.12 processor.py
+```
+
+El comando anterior corresponde a la versión de Python utilizada durante las pruebas. Si el entorno dispone de otra versión compatible, utilizar el comando correspondiente.
+
+Para consultar los resultados almacenados:
+
+```bash
+cat data/state.json
+```
+
+## Reproducción de las pruebas
+
+Para comprobar la persistencia de los resultados, ejecutar nuevamente el procesador sin eliminar ni modificar el archivo `state.json`.
+
+Las consultas con estado `resolved` o `needs_review` serán omitidas, mientras que las consultas con estado `error` volverán a evaluarse.
+
+Para comprobar el procesamiento de nuevas consultas, incorporar un archivo `.txt` con un identificador único dentro de la carpeta `inbox/` y ejecutar nuevamente el procesador.
+
+Los procedimientos, comandos, resultados obtenidos y problemas encontrados durante la integración se encuentran documentados en el [registro de pruebas](docs/pruebas.md).
+
+Si el contenedor no encuentra el archivo de conocimiento institucional, comprobar su disponibilidad y, si corresponde, recrear el contenedor mediante:
+
+```bash
+docker compose up -d --force-recreate
+```
+
+Este procedimiento permitió solucionar el problema de acceso a la documentación durante las pruebas de integración.
+
 - Decisiones, resultados y limitaciones, con enlaces a `docs/diseno.md`, `docs/bitacora.md` y `docs/pruebas.md`.
 - Presentación y demostración en `presentacion/README.md`.
 

@@ -8,14 +8,14 @@ En este repositorio se encuentra nuestro proyecto final del curso de UTEC "Desar
 
 | Archivo o carpeta | Función |
 |---|---|
-| `compose.yaml` | Instancia local de n8n con versión fijada y volumen persistente |
-| `knowledge/knowledge_base.md` | Documentación sintética del Centro Horizonte |
-| `inbox/consulta_*.txt` | Trece consultas públicas de entrada |
-| `http_client.py` | Función `call_n8n` para el transporte HTTP |
-| `config.example.json` | Configuración local de ejemplo, sin claves |
-| `data/.gitkeep` | Carpeta para los archivos de ejecución locales |
-| `presentacion/README.md` | Enlace a la presentación |
-| `workflow.json` | Flujo de n8n listo para importar |
+| [`compose.yaml`](compose.yaml) | Instancia local de n8n con versión fijada y volumen persistente |
+| [`knowledge/knowledge_base.md`](knowledge/knowledge_base.md) | Documentación sintética del Centro Horizonte |
+| [`inbox/consulta_*.txt`](inbox/consulta_*.txt) | Trece consultas públicas de entrada |
+| [`http_client.py`](http_client.py) | Función `call_n8n` para el transporte HTTP |
+| [`config.json`](config.json) | Configuración local, sin claves |
+| [`data/.gitkeep`](data/.gitkeep) | Carpeta para los archivos de ejecución locales |
+| [`presentacion/README.md`](presentacion/README.md) | Enlace a la presentación |
+| [`workflow.json`](workflow.json) | Flujo de n8n listo para importar |
 | [`docs/diseno.md`](docs/diseno.md) | Diseño de soluciones |
 | [`docs/bitacora.md`](docs/bitacora.md) | Registro del trabajo |
 | [`docs/pruebas.md`](docs/pruebas.md) | Registro de pruebas del sistema y resultados |
@@ -64,7 +64,7 @@ http://localhost:5678
 
 ### 3. Configurar el workflow
 
-- Importar el archivo `workflow.json` en n8n.
+- Importar el archivo [`workflow.json`](workflow.json) en n8n.
 - Configurar la credencial de Google Gemini mediante una clave API obtenida en Google AI Studio.
 - Seleccionar el modelo Gemini 3.5 Flash Lite.
 - Publicar el workflow para habilitar el webhook de producción.
@@ -77,7 +77,7 @@ docker compose exec n8n ls -l /files/knowledge/
 
 ### 4. Configurar el procesador
 
-Si no existe el archivo `config.json`, crearlo utilizando como referencia:
+Si no existe el archivo [`config.json`](config.json), crearlo utilizando como referencia:
 
 ```bash
 cp config.example.json config.json
@@ -115,7 +115,7 @@ Para comprobar la persistencia de los resultados, ejecutar nuevamente el procesa
 
 Las consultas con estado `resolved` o `needs_review` serán omitidas, mientras que las consultas con estado `error` volverán a evaluarse.
 
-Para comprobar el procesamiento de nuevas consultas, incorporar un archivo `.txt` con un identificador único dentro de la carpeta `inbox/` y ejecutar nuevamente el procesador.
+Para comprobar el procesamiento de nuevas consultas, incorporar un archivo `.txt` con un identificador único dentro de la carpeta `inbox/` y ejecutar nuevamente el [procesador](processor.py).
 
 Los procedimientos, comandos, resultados obtenidos y problemas encontrados durante la integración se encuentran documentados en el [registro de pruebas](docs/pruebas.md).
 

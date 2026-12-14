@@ -31,7 +31,7 @@ En este repositorio se encuentra nuestro proyecto final del curso de UTEC "Desar
 
 **Validación previa a red (consulta vacía)** si el archivo .txt está vacío o solo contiene espacios, processor.py registra error con un motivo claro y no envía nada a n8n.
 
-**Llamada HTTP vía http_client.py** cuando hay una consulta válida pendiente, processor.py llama a call_n8n (definida en http_client.py), enviando una petición POST con {"id": "...", "question": "..."} hacia la URL del webhook de n8n.
+**Llamada HTTP vía http_client.py** cuando hay una consulta válida pendiente, [processor.py](processor.py) llama a call_n8n (definida en [http_client.py](http_client.py)), enviando una petición POST con {"id": "...", "question": "..."} hacia la URL del webhook de n8n.
 
 **Recepción y lectura de documentación en n8n** el nodo Webhook recibe el payload JSON y dispara el flujo. En paralelo o en secuencia, Read/Write Files from Disk lee [/files/knowledge/knowledge_base.md](knowledge/knowledge_base.md) y Extract from File convierte el contenido binario en texto para que pueda usarse como expresión dentro del prompt.
 

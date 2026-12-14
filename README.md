@@ -8,6 +8,7 @@ En este repositorio se encuentra nuestro proyecto final del curso de UTEC "Desar
 
 | Archivo o carpeta | Función |
 |---|---|
+| [`processor.py`](processor.py) | Procesador y punto de entrada de las consultas |
 | [`compose.yaml`](compose.yaml) | Instancia local de n8n con versión fijada y volumen persistente |
 | [`knowledge/knowledge_base.md`](knowledge/knowledge_base.md) | Documentación sintética del Centro Horizonte |
 | [`inbox/consulta_*.txt`](inbox/consulta_*.txt) | Trece consultas públicas de entrada |

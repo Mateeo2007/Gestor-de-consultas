@@ -13,7 +13,6 @@ En este repositorio se encuentra nuestro proyecto final del curso de UTEC "Desar
 | [`inbox/consulta_*.txt`](inbox/consulta_*.txt) | Trece consultas públicas de entrada |
 | [`http_client.py`](http_client.py) | Función `call_n8n` para el transporte HTTP |
 | [`config.json`](config.json) | Configuración local, sin claves |
-| [`data/.gitkeep`](data/.gitkeep) | Carpeta para los archivos de ejecución locales |
 | [`presentacion/README.md`](presentacion/README.md) | Enlace a la presentación |
 | [`workflow.json`](workflow.json) | Flujo de n8n listo para importar |
 | [`docs/diseno.md`](docs/diseno.md) | Diseño de soluciones |

@@ -68,3 +68,52 @@ El procesador contempla errores de conexión, respuestas inválidas, consultas v
 
 Se utiliza un archivo temporal para guardar los resultados y reducir el riesgo de pérdida de información durante la escritura.
 
+## Uso responsable de IA
+
+### Datos
+
+El sistema utiliza documentación institucional ficticia y consultas almacenadas en archivos de texto. La documentación se proporciona a Gemini como contexto para generar las respuestas, sin realizar un entrenamiento del modelo.
+
+La ausencia de información, las consultas ambiguas y los posibles errores de interpretación pueden generar respuestas incorrectas que afecten las decisiones de los estudiantes.
+
+Para reducir este riesgo, se establecieron reglas que indican que las consultas deben responderse exclusivamente con información respaldada por la documentación y derivarse a revisión humana cuando esta sea insuficiente.
+
+### Herramientas y procesos
+
+La solución utiliza Python, n8n, Docker y el modelo Gemini 3.5 Flash Lite.
+
+Durante el desarrollo se ajustaron las reglas del prompt a partir de los resultados obtenidos en las pruebas. También se incorporó soporte multilingüe para favorecer la equidad en el acceso a la información.
+
+Las respuestas se verificaron mediante la validación del contrato JSON y la comparación manual de su contenido con la documentación institucional. Una respuesta con una estructura válida no garantiza que su contenido sea correcto.
+
+Las decisiones tomadas y los resultados obtenidos se encuentran registrados en [bitacora.md](bitacora.md) y [pruebas.md](pruebas.md).
+
+### Seguridad y privacidad
+
+Aunque el prototipo se ejecuta localmente, la documentación institucional, las consultas y las instrucciones del prompt se envían a Gemini para su procesamiento. Los resultados se almacenan localmente.
+
+Cada integrante utiliza sus propias credenciales, configuradas directamente en n8n. Se eliminaron las referencias a las credenciales y los metadatos de la instancia local del workflow exportado. Tampoco se incorporó el archivo de estado al repositorio.
+
+Si el sistema utilizara datos reales, existiría el riesgo de exponer información personal de los estudiantes, por lo que sería necesario incorporar medidas adicionales de protección y anonimización de datos.
+
+### Funcionalidades y limitaciones
+
+El sistema responde consultas institucionales, pero no realiza gestiones administrativas ni sustituye la intervención humana.
+
+El estado `needs_review` y el campo `reason` permiten comunicar de manera transparente cuándo una consulta requiere revisión y por qué.
+
+Las pruebas permitieron identificar limitaciones relacionadas con la variabilidad de las respuestas, los límites de solicitudes a Gemini y la traducción de nombres oficiales. Además, el soporte multilingüe fue evaluado únicamente en español, inglés, portugués y francés.
+
+Estas limitaciones deben comunicarse a los usuarios para evitar que interpreten las respuestas automáticas como decisiones definitivas de la institución.
+
+### Propuestas de mejora
+
+Si bien se implementaron medidas para reducir los riesgos identificados, se plantean las siguientes mejoras pendientes:
+
+- Actualizar periódicamente la documentación institucional.
+- Incorporar mecanismos adicionales de verificación del contenido de las respuestas.
+- Evaluar otros idiomas y mejorar la precisión de las traducciones.
+- Incorporar reintentos automáticos controlados ante fallos temporales del servicio.
+- Implementar mecanismos de anonimización y control de acceso antes de utilizar datos reales.
+
+Las medidas implementadas y las mejoras propuestas buscan favorecer la equidad en el acceso a la información, la justicia mediante criterios de resolución consistentes y la transparencia respecto al funcionamiento y las limitaciones del sistema.

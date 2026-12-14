@@ -126,3 +126,8 @@ docker compose up -d --force-recreate
 ```
 
 Este procedimiento permitió solucionar el problema de acceso a la documentación durante las pruebas de integración.
+
+## Limitaciones conocidas
+**Inmutabilidad de estados ya cerrados (resolved / needs_review)**: una vez que un id queda en resolved o needs_review, se omite en futuras ejecuciones. Si cambia knowledge_base.md o se edita el .txt con el mismo id, no se reprocesa automáticamente salvo que se intervenga el estado.
+
+**Dependencia de la documentación completa en el prompt y de la API externa**: al no usar búsqueda indexada/RAG y apoyarse en Gemini API y n8n local, la latencia, el tamaño del contexto y las cuotas/disponibilidad del servicio condicionan el procesamiento

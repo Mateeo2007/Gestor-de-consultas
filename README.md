@@ -22,9 +22,12 @@ En este repositorio se encuentra nuestro proyecto final del curso de UTEC "Desar
 
 ## Documentación del sistema
 
-- Construimos un Sistema gestor de consultas en base a las plantillas que nos otorgó el curso, ampliándolo según requerían las tareas. El flujo del sistema es el siguiente:
+- Construimos un Sistema gestor de consultas en base a las plantillas que nos otorgó el curso, ampliándolo según requerían las tareas.
+  Para visualizar de mejor manera el flujo de datos del sistema, se adjuntaran a continuación 2 imágenes.
+  Primero, el diagrama de flujo en sí.
 <img width="1005" height="369" alt="image" src="https://github.com/user-attachments/assets/6752d0d9-10a0-47c8-95e2-8e7099a46f6b" />
-
+  Segundo, el flujo de trabajo visto desde n8n
+<img width="2726" height="1072" alt="image" src="https://github.com/user-attachments/assets/854db256-889f-4d13-857a-3c87608dc3ff" />
 **Carga de configuración y estado inicial** [processor.py](processor.py) lee [config.json](config.json) (URL del webhook, rutas, etc.) y carga el archivo de estado (state.json) si existe, o arranca con un diccionario vacío si aún no fue creado. Si el archivo de estado está corrupto, avisa del error y lo conserva sin sobrescribirlo.
 
 **Lectura de inbox/ y filtrado por estado** recorre los archivos .txt de inbox/, toma el nombre sin extensión como id (por ejemplo, [consulta_001](inbox/consulta_001.txt)) y revisa si ya existe en el estado como resolved o needs_review; si es así, la omite. Si no está o figura como error, la prepara para procesar.

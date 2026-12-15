@@ -620,7 +620,8 @@ Como siguiente paso, quedaría completar y verificar las instrucciones de ejecuc
 
 ---
 
-![Captura de consulta a IA sobre config.json](bitacora-evidencia.png)
+<img width="739" height="390" alt="bitacora-evidencia" src="https://github.com/user-attachments/assets/52b46e06-4e3e-45de-9bc0-f85b419468b4" />
+
 
 ## TAREA 3 PARTE 1
 

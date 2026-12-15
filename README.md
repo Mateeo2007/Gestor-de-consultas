@@ -34,9 +34,9 @@ Markdown
 
 - **Lectura de `inbox/` y filtrado por estado:** recorre los archivos `.txt` de `inbox/`, toma el nombre sin extensión como `id` (por ejemplo, `consulta_001`) y revisa si ya existe en el estado como `resolved` o `needs_review`; si es así, la omite. Si no está o figura como `error`, la prepara para procesar.
 
-- **Validación previa a red (consulta vacía):** si el archivo `.txt` está vacío o solo contiene espacios, `processor.py` registra error con un motivo claro y no envía nada a n8n.
+- **Validación previa a red (consulta vacía):** si el archivo `.txt` está vacío o solo contiene espacios, [`processor.py`](processor.py) registra error con un motivo claro y no envía nada a n8n.
 
-- **Llamada HTTP vía `http_client.py`:** cuando hay una consulta válida pendiente, `processor.py` llama a `call_n8n` (definida en `http_client.py`), enviando una petición `POST` con `{"id": "...", "question": "..."}` hacia la URL del webhook de n8n.
+- **Llamada HTTP vía [`http_client.py`](http_client.py):** cuando hay una consulta válida pendiente, [`processor.py`](processor.py) llama a `call_n8n` (definida en [`http_client.py`](http_client.py)), enviando una petición `POST` con `{"id": "...", "question": "..."}` hacia la URL del webhook de n8n.
 
 - **Recepción, detección de idioma y lectura de documentación:** en n8n el nodo `Webhook` recibe la petición `POST` en `/consultas` y dispara el flujo. Detect Language (apoyado en `Google Gemini Chat Model` con `gemini-3.5-flash-lite`) identifica el idioma de la consulta devolviendo su código ISO 639-1 (por defecto `es`), luego `Read/Write Files from Disk` lee `/files/knowledge/knowledge_base.md` y `Extract from File` extrae su contenido como texto para usarlo en el prompt.
 

@@ -7,6 +7,7 @@ la función call_n8n proporcionada por el starter.
 
 from __future__ import annotations
 
+import time
 import argparse
 import json
 import sys
@@ -252,6 +253,7 @@ def process_inbox(
     webhook_url: str,
     inbox_dir: Path,
     state_path: Path,
+    delay_seconds: float = 3.5,
 ) -> tuple[int, int, int]:
     """Procesa las consultas pendientes y devuelve (procesadas, omitidas, errores)."""
     state = load_state(state_path)
@@ -323,7 +325,10 @@ def process_inbox(
             save_state(state_path, state)
             print(f"[ERROR] {consultation_id}: {reason}")
             errors += 1
-
+        
+        if delay_seconds > 0:
+            time.sleep(delay_seconds)
+        #delay para que no de el error 500
     print(
         "\nResumen: "
         f"{processed} procesadas, {skipped} omitidas, {errors} con error."

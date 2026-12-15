@@ -103,7 +103,7 @@ python3.12 processor.py
 
 El comando anterior corresponde a la versión de Python utilizada durante las pruebas. Si el entorno dispone de otra versión compatible, utilizar el comando correspondiente.
 
-Para consultar los resultados almacenados:
+Para consultar los resultados almacenados (en caso de existir):
 
 ```bash
 cat data/state.json

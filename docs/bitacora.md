@@ -1818,3 +1818,43 @@ Se importó la función time a processor.py y en la función process_inbox se ag
 **Uso de inteligencia artificial**:
 Si, para lograr encontrar una forma de añadir un retraso a las consultas, no para la idea en sí misma.
 
+## Últimos detalles
+
+**Fecha:** 14/12/2026
+
+**Responsable de la redacción:** Estefanie Marquisio
+
+**Hora:** 23:40
+
+### 1. Incorporación de la bitácora al repositorio
+
+Convertí la bitácora al formato Markdown y la incorporé en `docs/bitacora.md`.
+
+Durante este proceso tuve dificultades con Git, por lo que realicé una copia de respaldo y cloné nuevamente el repositorio.
+
+También ajusté la imagen incluida en la bitácora, alojándola directamente en GitHub para evitar tener un archivo adicional.
+
+### 2. Comprobación del funcionamiento del sistema
+
+Recreé el contenedor de Docker para que utilizara la nueva carpeta del repositorio y comprobé nuevamente el funcionamiento de n8n y Python.
+
+Ejecuté las consultas y obtuve los siguientes resultados:
+
+- 9 consultas resueltas.
+- 5 consultas derivadas a revisión humana.
+- 1 error correspondiente a la consulta vacía.
+
+Durante la ejecución aparecieron cuatro errores HTTP 500 debido al límite de solicitudes de Gemini. Esperé unos minutos y ejecuté nuevamente el programa, logrando recuperar las consultas que habían fallado sin perder los registros anteriores.
+
+Para estas pruebas reutilicé el workflow y las credenciales de n8n que ya tenía configurados.
+
+### 3. Incorporación de la presentación
+
+Creé la carpeta `presentacion` y su archivo `README.md`, incluyendo el enlace a la presentación del equipo y las instrucciones para realizar la demostración del sistema.
+
+Publiqué los cambios en GitHub y comprobé que el enlace estuviera incluido en el README principal.
+
+### 4. Actualización del repositorio
+
+Actualicé mi repositorio local y comprobé que se había incorporado una pausa de 3,5 segundos entre las consultas para reducir los errores asociados al límite de solicitudes de Gemini.
+

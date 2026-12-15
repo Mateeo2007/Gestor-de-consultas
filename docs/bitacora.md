@@ -1776,25 +1776,43 @@ Los resultados, las dificultades, las decisiones tomadas y las limitaciones qued
 
 **Hora:** 20:00
 
-**Motivo de la entrada: El objetivo de esta instancia fue realizar la actualización de la**
+**Motivo de la entrada**: 
+El objetivo de esta instancia fue realizar la actualización de la documentación del proyecto y completar los requerimientos correspondientes a la tarea 6, dejando el repositorio limpio y listo para la entrega final y la defensa programada para el día siguiente.
 
-documentación del proyecto y completar los requerimientos correspondientes a la tarea 6, dejando el repositorio limpio y listo para la entrega final y la defensa programada para el día siguiente.
+**Uso de inteligencia artificial**: 
+N/A
 
-**Uso de inteligencia artificial: N/A**
-
-**Acciones realizadas en el proyecto: Durante esta instancia se llevaron a cabo las**
-
-siguientes tareas de documentación, limpieza del repositorio y coordinación del equipo:
+**Acciones realizadas en el proyecto**: 
+Durante esta instancia se llevaron a cabo las siguientes tareas de documentación, limpieza del repositorio y coordinación del equipo:
 - Actualización del archivo README.md: se completó la información solicitada para reemplazar en la plantilla original y se incorporaron las limitaciones conocidas del sistema identificadas por el equipo.
 - Mejora visual del funcionamiento: se actualizó la descripción del funcionamiento del sistema incorporando una representación gráfica más clara.
 - Enlaces y referencias: se vincularon los archivos correspondientes dentro de la documentación.
 - Limpieza del repositorio: se eliminaron los archivos de plantillas e instrucciones auxiliares conforme a lo indicado en la tarea 6.
 - Coordinación con el equipo: se estableció comunicación con los integrantes para ultimar los detalles pendientes de cara a la entrega final y la defensa del día siguiente.
 
-**Problemas encontrados: No se reportaron bloqueos técnicos críticos en esta etapa;**
+**Problemas encontrados**:
+No se reportaron bloqueos técnicos críticos en esta etapa; el trabajo se centró en completar la información pendiente, verificar los enlaces y dejar el repositorio ordenado según los criterios de la tarea 6 y la cercanía de la entrega y la defensa.
 
-el trabajo se centró en completar la información pendiente, verificar los enlaces y dejar el repositorio ordenado según los criterios de la tarea 6 y la cercanía de la entrega y la defensa.
+**Soluciones implementadas**: 
+Se revisaron las consignas de la tarea 6 y el estado delrepositorio para aplicar los cambios de forma ordenada, depurando los archivos innecesarios y coordinando directamente con el equipo los últimos ajustes pendientes. 
+**Resultado obtenido**:
+La documentación del proyecto y el repositorio quedaron actualizados y depurados según los lineamientos de la tarea 6, y el equipo quedó coordinado para avanzar en los preparativos finales rumbo a la entrega y la defensa de mañana.
 
-**Soluciones implementadas: Se revisaron las consignas de la tarea 6 y el estado del**
+**Fecha:** 14/12/2026
 
-repositorio para aplicar los cambios de forma ordenada, depurando los archivos innecesarios y coordinando directamente con el equipo los últimos ajustes pendientes. Resultado obtenido: La documentación del proyecto y el repositorio quedaron actualizados y depurados según los lineamientos de la tarea 6, y el equipo quedó coordinado para avanzar en los preparativos finales rumbo a la entrega y la defensa de mañana.
+**Responsable de la redacción:** Mateo Camejo
+
+**Hora:** 23:12
+
+**Motivo de la entrada**:
+Arreglo de error rápido.
+
+**Descripción**:
+Al hacer pruebas antes de la entrega final, se encontraron errores a la hora de que Gemini procesara las consultas, más específicamente, el error 500, causado por realizar muchas consultas al modelo en poco tiempo.
+
+**Acciones realizadas en el proyecto**:
+Se importó la función time a processor.py y en la función process_inbox se agregó un float llamado delay_seconds de valor 3.5 el cual se llama al final de la función para que, antes de volver a ser ejecutada, haya un delay de 3.5 segundos y así no saturar a Gemini.
+
+**Uso de inteligencia artificial**:
+Si, para lograr encontrar una forma de añadir un retraso a las consultas, no para la idea en sí misma.
+
